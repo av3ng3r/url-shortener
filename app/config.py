@@ -11,6 +11,8 @@ class Settings(BaseSettings):
     XOR_SALT: int
     SHORT_CODE_LENGTH: int = 4
     BASE_DOMAIN: str = "http://localhost:8000"
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
+    ALLOWED_ORIGINS: str = "http://localhost:3000,http://localhost:8000"
+    ENVIRONMENT: str = "development" 
 
 settings = Settings()

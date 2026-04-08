@@ -20,7 +20,13 @@ import redis as redis_lib
 from app.config import settings
 
 models.Base.metadata.create_all(bind=engine)
-r = redis_lib.from_url(settings.REDIS_URL)
+r = redis_lib.from_url(
+    settings.REDIS_URL,
+    socket_connect_timeout=5,
+    socket_timeout=5,
+    retry_on_timeout=True,
+    health_check_interval=30
+)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -32,7 +38,7 @@ app = FastAPI(title="URL Shortener", version="1.0.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=settings.ALLOWED_ORIGINS.split(","),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
